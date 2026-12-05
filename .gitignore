@@ -3,3 +3,7 @@
 *.txt
 *.png
 /extra
+.env
+__pycache__/
+*.egg-info/
+.venv/
