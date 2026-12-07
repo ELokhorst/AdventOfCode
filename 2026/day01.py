@@ -1,26 +1,24 @@
 from aoc import example_path, input_path
 from collections import Counter
-import math
+from math import prod
+
+
+def ordered_array(lines: list[str]):
+    return [x for x, _ in Counter(map(int, lines)).most_common()]
 
 
 def part1(file: str):
     with open(file, encoding="utf-8") as f:
         lines = f.read().splitlines()
 
-    most_common = [int(x) for x, _ in Counter(lines).most_common(3)]
-
-    return math.prod(most_common)
+    return prod(ordered_array(lines)[:3])
 
 
 def part2(file: str):
     with open(file, encoding="utf-8") as f:
         lines = f.read().splitlines()
-
-    counter = Counter(lines)
-    # Not the cleanest, but easily does the job :)
-    last_three = [x for x, _ in counter.most_common(len(counter))][-3:]
     
-    return math.prod([int(x) for x in last_three])
+    return prod(ordered_array(lines)[-3:])
 
 
 if __name__ == "__main__":
